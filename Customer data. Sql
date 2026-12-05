@@ -1,0 +1,34 @@
+-- Day 1 Project: Customer Data Cleaning & Analysis
+-- Client Data Analyst Project
+
+CREATE TABLE customers (
+    customer_id INT,
+    customer_name VARCHAR(100),
+    city VARCHAR(50),
+    amount DECIMAL(10,2),
+    account_status VARCHAR(20)
+);
+
+INSERT INTO customers VALUES
+(1, 'Ravi', 'Hyderabad', 8000, 'Active'),
+(2, 'Priya', 'Bangalore', 4500, 'Active'),
+(3, 'Anitha', 'Hyderabad', 12000, 'Dormant'),
+(4, 'Kiran', 'Chennai', 3000, 'Active'),
+(5, 'Sneha', 'Hyderabad', 6500, 'Closed');
+
+-- 1. Show all customers
+SELECT * FROM customers;
+
+-- 2. High value customers
+SELECT * FROM customers WHERE amount > 5000;
+
+-- 3. Hyderabad customers only
+SELECT * FROM customers WHERE city = 'Hyderabad';
+
+-- 4. Top customers by amount
+SELECT * FROM customers ORDER BY amount DESC;
+
+-- 5. Total amount by city
+SELECT city, SUM(amount) AS total_amount
+FROM customers
+GROUP BY city;
