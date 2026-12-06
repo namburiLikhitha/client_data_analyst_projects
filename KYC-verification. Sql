@@ -1,0 +1,45 @@
+-- Day 2 Project: KYC Verification & Risk Check
+-- Client Data Analyst Project
+
+CREATE TABLE kyc_customers (
+    customer_id INT,
+    customer_name VARCHAR(100),
+    pan_number VARCHAR(20),
+    aadhar_number VARCHAR(20),
+    kyc_status VARCHAR(20),
+    risk_level VARCHAR(20),
+    account_balance DECIMAL(10,2)
+);
+
+INSERT INTO kyc_customers VALUES
+(1, 'Ravi', 'ABCPR1234F', '123456789012', 'Verified', 'Low', 80000),
+(2, 'Priya', NULL, '234567890123', 'Pending', 'Medium', 45000),
+(3, 'Anitha', 'XYZPA5678K', NULL, 'Pending', 'High', 120000),
+(4, 'Kiran', 'LMNOP9876Q', '456789012345', 'Verified', 'Low', 30000),
+(5, 'Sneha', NULL, NULL, 'Rejected', 'High', 65000),
+(6, 'Arjun', 'PQRST4321M', '567890123456', 'Verified', 'Medium', 95000);
+
+-- 1. Show all customers
+SELECT * FROM kyc_customers;
+
+-- 2. Customers with Incomplete KYC (Missing PAN or Aadhar)
+SELECT customer_id, customer_name, kyc_status
+FROM kyc_customers
+WHERE pan_number IS NULL OR aadhar_number IS NULL;
+
+-- 3. High Risk customers - Need urgent review
+SELECT * FROM kyc_customers WHERE risk_level = 'High';
+
+-- 4. Count by KYC Status
+SELECT kyc_status, COUNT(*) AS total_customers
+FROM kyc_customers
+GROUP BY kyc_status;
+
+-- 5. Pending KYC with High Balance
+SELECT * FROM kyc_customers
+WHERE kyc_status = 'Pending' AND account_balance > 50000;
+
+-- 6. KYC Completion Rate
+SELECT
+COUNT(CASE WHEN kyc_status = 'Verified' THEN 1 END) * 100.0 / COUNT(*) AS verified_percentage
+FROM kyc_customers;
