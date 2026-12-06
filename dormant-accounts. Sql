@@ -1,0 +1,43 @@
+-- Day 3 Project: Dormant Accounts Analysis
+-- Client Data Analyst Project
+
+CREATE TABLE accounts (
+    account_id INT,
+    customer_name VARCHAR(100),
+    city VARCHAR(50),
+    balance DECIMAL(10,2),
+    last_transaction_date DATE,
+    account_status VARCHAR(20)
+);
+
+INSERT INTO accounts VALUES
+(101, 'Ravi', 'Hyderabad', 80000, '2026-11-20', 'Active'),
+(102, 'Priya', 'Bangalore', 45000, '2025-06-10', 'Dormant'),
+(103, 'Anitha', 'Hyderabad', 120000, '2024-12-05', 'Dormant'),
+(104, 'Kiran', 'Chennai', 30000, '2026-12-01', 'Active'),
+(105, 'Sneha', 'Hyderabad', 65000, '2025-01-15', 'Dormant'),
+(106, 'Arjun', 'Mumbai', 95000, '2026-11-28', 'Active');
+
+-- 1. Show all accounts
+SELECT * FROM accounts;
+
+-- 2. Find Dormant Accounts
+SELECT * FROM accounts WHERE account_status = 'Dormant';
+
+-- 3. Dormant Accounts with High Balance (Risk - need to contact)
+SELECT * FROM accounts
+WHERE account_status = 'Dormant' AND balance > 50000;
+
+-- 4. Count Active vs Dormant
+SELECT account_status, COUNT(*) AS total_accounts
+FROM accounts
+GROUP BY account_status;
+
+-- 5. Total Dormant Money in Bank
+SELECT SUM(balance) AS total_dormant_balance
+FROM accounts WHERE account_status = 'Dormant';
+
+-- 6. No Transaction for more than 1 year
+SELECT customer_name, last_transaction_date
+FROM accounts
+WHERE last_transaction_date < '2025-12-06';
