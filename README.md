@@ -1,22 +1,20 @@
-
 # Client Data Analyst Projects
 
-Projects for JP Morgan - Client Data Analyst Role
+This repository contains 3 projects related to Client Data Analysis, KYC, and Account Management using SQL.
 
-## Skills Used
-SQL, Excel, Data Cleaning, KYC Verification
+### 1. Customer Data Cleaning
+- Removed duplicate customer records
+- Identified customers with missing Email and Mobile Number
+- Standardized customer names and city names
 
-## Project 1: Customer Data Cleaning
-- Duplicate customers ni remove chesa
-- Missing email / phone ni find chesa
-- Clean data ni ready chesa for reporting
+### 2. KYC Verification Analysis
+- Identified customers with Pending KYC status
+- Found customers with missing PAN and Aadhaar details
+- Created a list of customers who need KYC update
 
-## Project 2: KYC Verification
-- KYC pending customers ni find chesa
-- PAN / Aadhaar missing unna vallani list chesa
-- Verification status ni check chesa
+### 3. Dormant Accounts Analysis
+- Identified accounts with no transactions for the last 12 months
+- Categorized dormant accounts by branch and account type
+- Prepared a summary report for the client servicing team
 
-## Project 3: Dormant Accounts Analysis
-- 12 months nunchi transaction leni accounts ni find chesa
-- Dormant accounts count chesa
-- Client ki report kosam data ready chesa
+**Tools Used:** SQL, Excel, GitHub
